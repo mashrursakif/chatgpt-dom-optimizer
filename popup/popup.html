@@ -2,10 +2,10 @@
     <body>
         <h1>ChatGPT DOM Optimizer</h1>
 
-        <p>Automatically removes previous messages from the DOM upon reaching set threshold</p>
+        <p id="description">Automatically removes previous messages from the DOM upon reaching set threshold</p>
 
         <div>
-            <p id="current-threshold">Current Threshold: </p>
+            <p id="current-threshold">Current Threshold: <b id="current-threshold-value"></b>px</p>
             
             <div class="preset-con">
                 <button data-value="10000" class="preset-button">Low</button>
@@ -14,14 +14,101 @@
             </div>
 
             <div>
-                <label>Set custom threshold (min: 5000 px)</label>
-                <input type="number" step="1" id="threshold-input" min="5000" />
-                <button id="input-save-button">Save</button>
+                <label for="threshold-input">Set custom threshold (min: 5000 px)</label>
+                <div class="input-con">
+
+                    <input type="number" step="1" id="threshold-input" min="5000" />
+                    <button id="input-save-button">Save</button>
+                </div>
             </div>
 
             <p>Increasing threshold would require page reload to take effect</p>
         </div>
 
         <script src="popup.js"></script>
+
+        <style>
+            * {
+                margin: 0;
+            }
+
+            body {
+                background: #212121;
+                padding: 12px;
+
+                color: #ffffff;
+                width: 360px;
+            }
+
+            h1 {
+                font-size: 20px;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            #description {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+
+            #current-threshold {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .preset-con {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 12px;
+            }
+
+            .preset-button {
+                outline: none;
+                border: 1px solid #FF5722;
+                background: transparent;
+                width: 120px;
+                font-size: 14px;
+                padding: 8px 12px;
+                color: #FF5722;
+                
+                &.selected {
+                    background: #FF5722;
+                    color: #212121;
+                }
+            }
+
+            .input-con {
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                gap: 4px;
+                margin-top: 4px;
+                margin-bottom: 12px;
+            }
+            
+            
+            #threshold-input {
+                outline: none;
+                background: none;
+                border: 1px solid #FF5722;
+                width: 240px;
+                /* height: 40px; */
+                font-size: 14px;
+                padding: 8px 12px;
+                color: #FF5722;
+            }
+
+            #input-save-button {
+                outline: none;
+                border: 1px solid #FF5722;
+                background: transparent;
+                font-size: 14px;
+                padding: 8px 12px;
+                background: #212121;
+                color: #FF5722;
+                /* height: 40px; */
+
+            }
+        </style>
     </body>
 </html>

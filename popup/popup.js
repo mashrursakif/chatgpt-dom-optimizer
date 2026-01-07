@@ -1,23 +1,38 @@
-const thresholdText = document.querySelector('#current-threshold');
+const thresholdText = document.querySelector('#current-threshold-value');
 
 // Preset options
 const presetButtons = document.querySelectorAll('.preset-button');
 
-for (let i = 0; i < presetButtons.length; i++) {
-	presetButtons[i].addEventListener('click', handlePresetButton);
-}
+let HEIGHT_THRESHOLD;
 
 if (!typeof browser !== 'undefined') {
 	// Chrome
 	chrome.storage.sync.get({ threshold: 20000 }, (results) => {
-		thresholdText.textContent = `Current Threshold: ${results.threshold} px`;
+		thresholdText.textContent = results.threshold;
+		HEIGHT_THRESHOLD = results.threshold;
+		addPresetListeners(results.threshold);
 	});
 } else {
 	// Firefox
 }
 
+function addPresetListeners(currentValue) {
+	for (let i = 0; i < presetButtons.length; i++) {
+		presetButtons[i].addEventListener('click', handlePresetButton);
+
+		if (currentValue == parseInt(presetButtons[i].dataset.value)) {
+			presetButtons[i].classList.add('selected');
+		}
+	}
+}
+
 function handlePresetButton() {
 	saveThresholdData(this.dataset.value);
+
+	for (let i = 0; i < presetButtons.length; i++) {
+		presetButtons[i].classList.remove('selected');
+	}
+	this.classList.add('selected');
 }
 
 // Custom Input
@@ -46,5 +61,5 @@ function saveThresholdData(value) {
 	} else {
 		// Firefox
 	}
-	thresholdText.textContent = `Current Threshold: ${valueInt} px`;
+	thresholdText.textContent = valueInt;
 }
