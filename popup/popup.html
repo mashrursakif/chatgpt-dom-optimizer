@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+    <body>
+        <h1>ChatGPT DOM Optimizer</h1>
+
+        <p>Automatically removes previous messages from the DOM upon reaching set threshold</p>
+
+        <div>
+            <p id="current-threshold">Current Threshold: </p>
+            
+            <div class="preset-con">
+                <button data-value="10000" class="preset-button">Low</button>
+                <button  data-value="20000" class="preset-button" >Medium</button>
+                <button  data-value="45000" class="preset-button" >High</button>
+            </div>
+
+            <div>
+                <label>Set custom threshold (min: 5000 px)</label>
+                <input type="number" step="1" id="threshold-input" min="5000" />
+                <button id="input-save-button">Save</button>
+            </div>
+
+            <p>Increasing threshold would require page reload to take effect</p>
+        </div>
+
+        <script src="popup.js"></script>
+    </body>
+</html>

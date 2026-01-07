@@ -5,7 +5,16 @@
 // } else {
 // 	init();
 // }
-let HEIGHT_THRESHOLD = 15000;
+let HEIGHT_THRESHOLD = 20000;
+
+if (!typeof browser !== 'undefined') {
+	// Chrome
+	chrome.storage.sync.get({ threshold: 20000 }, (results) => {
+		HEIGHT_THRESHOLD = results.threshold;
+	});
+} else {
+	// Firefox
+}
 
 init();
 
@@ -15,7 +24,7 @@ function init() {
 	);
 
 	if (!firstMessage) {
-		// SetTimeout is not optimal performance, but document onload/readyState doesn't work, likely due to React >:(
+		// SetTimeout is not optimal for performance, but document onload/readyState doesn't work, likely due to React >:(
 		setTimeout(init, 1000);
 		return;
 	}
@@ -33,11 +42,24 @@ function init() {
 	});
 
 	observer.observe(chatContainer, { childList: true, subtree: true });
+
+	// Listen for threshold update
+	if (!typeof browser !== 'undefined') {
+		// Chrome
+		chrome.runtime.onMessage.addListener((msg) => {
+			if (msg.type === 'updateThreshold') {
+				HEIGHT_THRESHOLD = msg.value;
+				removeTopMessages(chatContainer, messages);
+			}
+		});
+	} else {
+		// Firefox
+	}
 }
 
 function removeTopMessages(container, messages) {
 	if (container.scrollHeight > HEIGHT_THRESHOLD) {
-		messages[0].remove();
+		if (messages[0]) messages[0].remove();
 	}
 }
 
