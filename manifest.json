@@ -20,10 +20,17 @@
 	"action": {
 		"default_icon": {
 			"16": "icons/dom-optimizer-16.png",
-			"48": "icons/dom-optimizer-48.png"
+			"32": "icons/dom-optimizer-32.png",
+			"48": "icons/dom-optimizer-48.png",
+			"128": "icons/dom-optimizer-128.png"
 		},
 		"default_popup": "popup/popup.html"
 	},
 
-	"permissions": ["activeTab", "storage"]
+	"permissions": ["activeTab", "storage"],
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "{12345678-90ab-cdef-1234-567890abcdef}"
+		}
+	}
 }

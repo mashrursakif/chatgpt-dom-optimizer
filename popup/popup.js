@@ -3,9 +3,9 @@ const thresholdText = document.querySelector('#current-threshold-value');
 // Preset options
 const presetButtons = document.querySelectorAll('.preset-button');
 
-let HEIGHT_THRESHOLD;
+let HEIGHT_THRESHOLD = 20000;
 
-if (!typeof browser !== 'undefined') {
+if (typeof browser === 'undefined') {
 	// Chrome
 	chrome.storage.sync.get({ threshold: 20000 }, (results) => {
 		thresholdText.textContent = results.threshold;
@@ -14,6 +14,11 @@ if (!typeof browser !== 'undefined') {
 	});
 } else {
 	// Firefox
+	browser.storage.sync.get({ threshold: 20000 }).then((results) => {
+		thresholdText.textContent = results.threshold;
+		HEIGHT_THRESHOLD = results.threshold;
+		addPresetListeners(results.threshold);
+	});
 }
 
 function addPresetListeners(currentValue) {
@@ -48,7 +53,7 @@ thresholdInputButton.addEventListener('click', () => {
 function saveThresholdData(value) {
 	const valueInt = parseInt(value);
 
-	if (!typeof browser !== 'undefined') {
+	if (typeof browser === 'undefined') {
 		// Chrome
 		chrome.storage.sync.set({ threshold: valueInt });
 
@@ -60,6 +65,16 @@ function saveThresholdData(value) {
 		});
 	} else {
 		// Firefox
+
+		browser.storage.sync.set({ threshold: valueInt });
+
+		browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
+			browser.tabs.sendMessage(tabs[0].id, {
+				type: 'updateThreshold',
+				value: valueInt,
+			});
+		});
 	}
+
 	thresholdText.textContent = valueInt;
 }

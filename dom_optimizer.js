@@ -7,13 +7,16 @@
 // }
 let HEIGHT_THRESHOLD = 20000;
 
-if (!typeof browser !== 'undefined') {
+if (typeof browser === 'undefined') {
 	// Chrome
 	chrome.storage.sync.get({ threshold: 20000 }, (results) => {
 		HEIGHT_THRESHOLD = results.threshold;
 	});
 } else {
 	// Firefox
+	browser.storage.sync.get({ threshold: 20000 }).then((results) => {
+		HEIGHT_THRESHOLD = results.threshold;
+	});
 }
 
 init();
@@ -44,17 +47,25 @@ function init() {
 	observer.observe(chatContainer, { childList: true, subtree: true });
 
 	// Listen for threshold update
-	if (!typeof browser !== 'undefined') {
-		// Chrome
-		chrome.runtime.onMessage.addListener((msg) => {
-			if (msg.type === 'updateThreshold') {
-				HEIGHT_THRESHOLD = msg.value;
-				removeTopMessages(chatContainer, messages);
-			}
-		});
-	} else {
-		// Firefox
-	}
+	// if (typeof browser === 'undefined') {
+	// 	// Chrome
+	// 	chrome.runtime.onMessage.addListener((msg) => {
+	// 		if (msg.type === 'updateThreshold') {
+	// 			HEIGHT_THRESHOLD = msg.value;
+	// 			removeTopMessages(chatContainer, messages);
+	// 		}
+	// 	});
+	// } else {
+	// 	// Firefox
+	// }
+
+	const ext = typeof browser !== 'undefined' ? browser : chrome;
+	ext.runtime.onMessage.addListener((msg) => {
+		if (msg.type === 'updateThreshold') {
+			HEIGHT_THRESHOLD = msg.value;
+			removeTopMessages(chatContainer, messages);
+		}
+	});
 }
 
 function removeTopMessages(container, messages) {
